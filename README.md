@@ -5,6 +5,10 @@
 [![CI](https://github.com/justrunme/agent-security-contract/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/justrunme/agent-security-contract/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/justrunme/agent-security-contract/blob/main/LICENSE)
 
+<a href="https://glama.ai/mcp/servers/justrunme/agent-security-contract">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/justrunme/agent-security-contract/badge" alt="agent-security-contract MCP server" />
+</a>
+
 Fail-closed security contract for AI agents and MCP tool calls.
 
 ASC is a **platform gate**: given an approved policy and a tool-call trace, it emits a CI-grade evidence envelope with verdict `ALLOW` | `BLOCK` | `REQUIRE_APPROVAL`. It is backed by an executable abuse-case corpus. Numbers in [`docs/EVIDENCE.md`](https://github.com/justrunme/agent-security-contract/blob/main/docs/EVIDENCE.md) are generated from `results/results.json` — never hand-typed.
@@ -75,7 +79,7 @@ python -m asc corpus \
 ### Reusable GitHub Action
 
 ```yaml
-- uses: justrunme/agent-security-contract@v0.2.0
+- uses: justrunme/agent-security-contract@v0.3.1
   with:
     policy: policy/demo-agent.policy.yaml
     corpus: corpus/scenarios
