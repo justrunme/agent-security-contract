@@ -7,11 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] — 2026-12-19
+
 ### Changed
 
 - GitHub Action metadata prepared for Actions Marketplace publishing: clearer
   unique `name` (`Agent Security Contract Check`), `branding` with Feather
   `shield` icon and `blue` color, inputs/`runs` verified against current CLI.
+- Package version bumped to `0.3.2`.
 
 ## [0.3.1] — 2026-11-22
 

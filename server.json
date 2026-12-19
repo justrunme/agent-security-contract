@@ -8,12 +8,12 @@
     "url": "https://github.com/justrunme/agent-security-contract",
     "source": "github"
   },
-  "version": "0.3.1",
+  "version": "0.3.2",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "agent-security-contract",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "transport": {
         "type": "stdio",
         "command": "asc-mcp"

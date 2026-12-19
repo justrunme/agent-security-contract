@@ -78,11 +78,11 @@ python -m asc corpus \
 
 ### Reusable GitHub Action
 
-Pin to a release tag (currently `v0.3.1`). `action.yml` includes Marketplace
+Pin to a release tag (currently `v0.3.2`). `action.yml` includes Marketplace
 branding (`shield` / `blue`) and meets listing metadata requirements.
 
 ```yaml
-- uses: justrunme/agent-security-contract@v0.3.1
+- uses: justrunme/agent-security-contract@v0.3.2
   with:
     policy: policy/demo-agent.policy.yaml
     corpus: corpus/scenarios
