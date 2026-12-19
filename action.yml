@@ -1,6 +1,10 @@
-name: "ASC Check"
+name: "Agent Security Contract Check"
 description: "Fail-closed Agent Security Contract evaluation for AI agent / MCP tool-call traces"
 author: "Andrey Lesnikov"
+
+branding:
+  icon: "shield"
+  color: "blue"
 
 inputs:
   policy:
@@ -93,7 +97,3 @@ runs:
           --results "${ASC_RESULTS}" \
           --summary "${ASC_SUMMARY}" \
           "${extra[@]}"
-
-branding:
-  icon: "shield"
-  color: "red"
