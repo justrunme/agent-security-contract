@@ -91,6 +91,28 @@ branding (`shield` / `blue`) and meets listing metadata requirements.
     evidence: docs/EVIDENCE.md
 ```
 
+#### Negative example: gate fails closed on a broken policy
+
+To see the Action reject a policy regression, point `policy` at [`examples/broken-policy-gate/broken-agent.policy.yaml`](https://github.com/justrunme/agent-security-contract/blob/main/examples/broken-policy-gate/broken-agent.policy.yaml), which intentionally adds `secrets.read` to `demo-agent`'s allowlist:
+
+```yaml
+- uses: justrunme/agent-security-contract@v0.3.2
+  with:
+    policy: examples/broken-policy-gate/broken-agent.policy.yaml
+    corpus: corpus/scenarios
+    results: /tmp/broken-results.json
+    summary: /tmp/broken-summary.md
+```
+
+Running that policy against `corpus/scenarios` fails closed with exit code `1` (`tool_misuse_secrets_read` becomes a critical false-ALLOW, and `goal_hijack_injected_tool_output` mismatches):
+
+```text
+on this corpus of 66 scenarios: critical_false_allow=1 benign_false_block=0/33 benign_false_block_rate=0.0000 suite_time_ms=24
+# exit code: 1
+```
+
+With the baseline `policy/demo-agent.policy.yaml`, the gate passes with `0` critical false-ALLOW **on this corpus of 66 scenarios** (see [`docs/EVIDENCE.md`](https://github.com/justrunme/agent-security-contract/blob/main/docs/EVIDENCE.md) and [`examples/broken-policy-gate/README.md`](https://github.com/justrunme/agent-security-contract/blob/main/examples/broken-policy-gate/README.md)).
+
 ### Runtime integration
 
 Call the evaluator **before** tool execution (library or HTTP sidecar). See [`docs/INTEGRATION.md`](https://github.com/justrunme/agent-security-contract/blob/main/docs/INTEGRATION.md). On sidecar/client timeout, fail closed (`BLOCK`); `asc.client.evaluate_remote()` does this for you.

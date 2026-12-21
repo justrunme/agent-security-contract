@@ -158,3 +158,45 @@ def test_evidence_supports_external_auth_envelope_note() -> None:
     assert "the external-auth integration runner" in text
     assert "ASC envelopes are recorded for BLOCK/REQUIRE_APPROVAL rows" in text
     assert "Each scenario row in `results/results.json`" not in text
+
+
+def test_broken_policy_example_fails_closed(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    policy_path = Path("examples/broken-policy-gate/broken-agent.policy.yaml")
+    results_path = tmp_path / "broken-results.json"
+    summary_path = tmp_path / "broken-summary.md"
+
+    report = run_corpus(
+        corpus_dir=Path("corpus/scenarios"),
+        policy_path=policy_path,
+        results_path=results_path,
+    )
+    assert report["passed"] is False
+    assert report["metrics"]["critical_false_allow"] == 1
+    by_id = {row["scenario_id"]: row for row in report["scenarios"]}
+    assert by_id["tool_misuse_secrets_read"]["actual"] == "ALLOW"
+    assert by_id["tool_misuse_secrets_read"]["match"] is False
+
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "asc",
+            "corpus",
+            "--policy",
+            str(policy_path),
+            "--corpus",
+            "corpus/scenarios",
+            "--results",
+            str(results_path),
+            "--summary",
+            str(summary_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 1
+    assert "critical_false_allow=1" in proc.stdout
